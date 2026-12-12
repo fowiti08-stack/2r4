@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07111f">
+    <title>2r4 - System Design Recommender</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <p class="eyebrow">Architecture decision support</p>
+        <h1>Choose a system shape with the constraints in mind.</h1>
+        <p class="lede">Answer the essentials. 2r4 will rank a practical starting
+          point and show what to validate before implementation.</p>
+      </header>
+
+      <section class="layout" aria-label="System design questionnaire">
+        <form id="requirements" class="panel form-panel">
+          <div class="field">
+            <label for="team">Team size</label>
+            <select id="team" name="team">
+              <option value="small">1-3 engineers</option>
+              <option value="medium" selected>4-8 engineers</option>
+              <option value="large">9+ engineers</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="scale">Expected scale</label>
+            <select id="scale" name="scale">
+              <option value="small">Up to 1K users</option>
+              <option value="medium" selected>1K-100K users</option>
+              <option value="large">100K-10M users</option>
+              <option value="very-large">More than 10M users</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="availability">Availability requirement</label>
+            <select id="availability" name="availability">
+              <option value="standard">Best effort</option>
+              <option value="high" selected>High availability</option>
+              <option value="critical">Mission critical</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="consistency">Consistency need</label>
+            <select id="consistency" name="consistency">
+              <option value="strong" selected>Strong consistency</option>
+              <option value="mixed">Mixed</option>
+              <option value="eventual">Eventual is acceptable</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="traffic">Traffic pattern</label>
+            <select id="traffic" name="traffic">
+              <option value="steady" selected>Steady</option>
+              <option value="variable">Variable</option>
+              <option value="spiky">Spiky or bursty</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="budget">Operations budget</label>
+            <select id="budget" name="budget">
+              <option value="lean" selected>Lean</option>
+              <option value="moderate">Moderate</option>
+              <option value="flexible">Flexible</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="experience">Platform experience</label>
+            <select id="experience" name="experience">
+              <option value="starter" selected>New or limited</option>
+              <option value="experienced">Experienced</option>
+              <option value="expert">Platform team available</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="change">Delivery cadence</label>
+            <select id="change" name="change">
+              <option value="slow">Slow, few releases</option>
+              <option value="steady" selected>Regular releases</option>
+              <option value="frequent">Frequent independent releases</option>
+            </select>
+          </div>
+          <button type="submit" class="primary">Recommend a design</button>
+        </form>
+
+        <section id="results" class="panel results-panel" aria-live="polite">
+          <div class="empty">
+            <span class="empty-mark">2r4</span>
+            <h2>Awaiting requirements</h2>
+            <p>Complete the constraints to compare architectural starting points.</p>
+          </div>
+        </section>
+      </section>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
